@@ -55,6 +55,13 @@ class ACMOJClient:
             if response.status_code == 204:
                 return {"status": "success", "message": "Operation successful"}
 
+            # Debug: print error body on non-2xx before raising
+            if not (200 <= response.status_code < 300):
+                try:
+                    print(f"HTTP {response.status_code} response text: {response.text}")
+                except Exception:
+                    pass
+
             response.raise_for_status()
 
             if response.content:
@@ -98,6 +105,7 @@ class ACMOJClient:
         return self._make_request("POST", f"/submission/{submission_id}/abort")
 
     def submit_code(self, problem_id: int, language: str, code_text: str) -> Optional[Dict]:
+        # Use form-encoded submit (matches ACMOJ API expectations)
         data = {"language": language, "code": code_text}
         result = self._make_request("POST", f"/problem/{problem_id}/submit", data=data)
         if result and 'id' in result:
