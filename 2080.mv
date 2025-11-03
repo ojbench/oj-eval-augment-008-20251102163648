@@ -1,0 +1,8 @@
+# 2080 - printf (print decimal ASCII code of input char)
+# Uses three lookup tables at base addresses 1000, 2000, 3000 for hundreds, tens, ones digits
+A<I
+O<[A+1000]
+O<[A+2000]
+O<[A+3000]
+Z<1
+

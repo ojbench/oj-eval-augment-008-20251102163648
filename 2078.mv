@@ -1,0 +1,17 @@
+# 2078 - i++ (mod 10)
+# Build mapping for digits '0'..'9'
+[48]<49
+[49]<50
+[50]<51
+[51]<52
+[52]<53
+[53]<54
+[54]<55
+[55]<56
+[56]<57
+[57]<48
+# Read input and output mapped char
+A<I
+O<[A]
+Z<1
+
